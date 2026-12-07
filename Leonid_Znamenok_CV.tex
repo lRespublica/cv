@@ -1,0 +1,124 @@
+%% start of file `template.tex'.
+%% Copyright 2006-2015 Xavier Danaux (xdanaux@gmail.com), 2020-2022 moderncv maintainers (github.com/moderncv).
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License version 1.3c,
+% available at http://www.latex-project.org/lppl/.
+
+
+\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+\moderncvcolor{blue}                               % color options 'black', 'blue' (default), 'burgundy', 'green', 'grey', 'orange', 'purple' and 'red'
+% moderncv themes
+\moderncvstyle{classic}                             % style options are 'casual' (default), 'classic', 'banking', 'oldstyle' and 'fancy'
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+
+% adjust the page margins
+\usepackage[scale=0.85]{geometry}
+\setlength{\footskip}{136.00005pt}                 % depending on the amount of information in the footer, you need to change this value. comment this line out and set it to the size given in the warning
+%\setlength{\hintscolumnwidth}{3cm}                % if you want to change the width of the column with the dates
+%\setlength{\makecvheadnamewidth}{10cm}            % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+
+% font loading
+% for luatex and xetex, do not use inputenc and fontenc
+% see https://tex.stackexchange.com/a/496643
+\ifxetexorluatex
+  \usepackage{fontspec}
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Ligatures=TeX}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \setmonofont{Latin Modern Mono}
+  \setmathfont{Latin Modern Math} 
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+
+% document language
+\usepackage[english]{babel}  % FIXME: using spanish breaks moderncv
+
+% personal data
+\name{}{Leonid Znamenok}
+%\title{Résumé title}                               % optional, remove / comment the line if not wanted
+%\born{29 June 2004}                                 % optional, remove / comment the line if not wanted
+\email{\mbox{znamenokls@gmail.com}}                               % optional, remove / comment the line if not wanted
+
+\title{Infrastructure / Systems Engineer}
+
+\extrainfo{Remote-friendly \textbullet{} Located in Georgia (UTC+4)}
+
+% Social icons
+\social[github]{lRespublica}                              % optional, remove / comment the line if not wanted
+
+%\photo[96pt][0.4pt]{my_picture}                       % optional, remove / comment the line if not wanted; '64pt' is the height the picture must be resized to, 0.4pt is the thickness of the frame around it (put it to 0pt for no frame) and 'picture' is the name of the picture file
+
+% bibliography adjustments (only useful if you make citations in your resume, or print a list of publications using BibTeX)
+%   to show numerical labels in the bibliography (default is to show no labels)
+%\makeatletter\renewcommand*{\bibliographyitemlabel}{\@biblabel{\arabic{enumiv}}}\makeatother
+\renewcommand*{\bibliographyitemlabel}{[\arabic{enumiv}]}
+%   to redefine the bibliography heading string ("Publications")
+%\renewcommand{\refname}{Articles}
+
+% bibliography with mutiple entries
+%\usepackage{multibib}
+%\newcites{book,misc}{{Books},{Others}}
+%----------------------------------------------------------------------------------
+%            content
+%----------------------------------------------------------------------------------
+\begin{document}
+%\begin{CJK*}{UTF8}{gbsn}                          % to typeset your resume in Chinese using CJK
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
+
+\section{Education}
+\cventry{2023--2025}{Applied Mathematics}{HSE University}{Moscow}{\textit{Bachelor}}{2 years completed, discontinued}  % arguments 3 to 6 can be left empty
+
+\section{Summary}
+One year as a distribution-level maintainer (util-linux, Haskell toolchain incl. GHC bootstrap, internal APT/RPM forks), preceded by four years of presales and tier-2 support at the same Linux vendor. Toolchain and packaging work, open source by preference.
+
+\section{Experience}
+\cventry{2025--2026}{Infrastructure Engineer}{Basealt Free Software LLC}{Moscow}{}{Served as a maintainer of systems projects in a Linux distribution.\vspace{\baselineskip}\newline
+Projects I worked on (as a developer):
+\begin{itemize}
+    \item Haskell ecosystem (bootstrapping the Glasgow Haskell Compiler, maintaining all projects that use Haskell in the repository)
+    \item util-linux (maintenance within the repository, interaction with upstream)
+    \item APT (an internal fork of APT for ALT Linux)
+    \item RPM (an internal fork of RPM for ALT Linux)
+\end{itemize}}
+\cventry{2021--2025}{Presales Engineer for Linux-based products}{Basealt Free Software LLC}{Moscow}{}{Provided technical presales support for Linux-based products, working on the vendor side \vspace{\baselineskip}\newline
+Key responsibilities:
+\begin{itemize}
+    \item Advised customers on the technical aspects of the products
+    \item Collaborated with system integrators on large-scale projects
+    \item Provided advanced (tier-2) technical support to integrators
+    \item Worked closely with the internal development team, translating customer requirements and interests into technical specifications understood within the company
+\end{itemize}\vspace{\baselineskip}
+Technologies I worked with:
+\begin{itemize}
+    \item RPM-based Linux distributions (ALT Linux)
+    \item Virtualization (Proxmox VE, VMware, OpenNebula)
+    \item Domain infrastructure (Samba, FreeIPA, Microsoft Active Directory)
+    \item Network setup and administration
+\end{itemize}}
+
+\section{Languages}
+\cvdoubleitem{\textbf{Russian}}{Native}{\textbf{English}}{C1}
+
+\section{Technical Skills}
+\cvitem{Systems}{C, Haskell, Rust ~--- toolchain and distribution level}
+\cvitem{Scripting}{Python, Shell/Bash~--- automation, build tooling}
+\cvitem{Toolchain}{GCC, GHC (incl.\ bootstrap), make, CMake, meson, cabal;
+                   gdb, strace}
+\cvitem{Packaging}{RPM (spec, macros), APT, repository maintenance,
+                   upstream patch submission}
+\cvitem{Infrastructure}{Proxmox VE, VMware; Samba, FreeIPA,
+                        Active Directory; Linux networking}
+\cvitem{Practices}{Git, CI pipelines, code review, upstream collaboration}
+
+%\clearpage\end{CJK*}                              % if you are typesetting your resume in Chinese using CJK; the \clearpage is required for fancyhdr to work correctly with CJK, though it kills the page numbering by making \lastpage undefined
+
+\clearpage
+
+\end{document}
