@@ -76,9 +76,17 @@
 \cventry{2023--2025}{Applied Mathematics}{HSE University}{Moscow}{\textit{Bachelor}}{2 years completed, discontinued}  % arguments 3 to 6 can be left empty
 
 \section{Summary}
+Since September 2026 I run a team of Claude Code agents at JobGenie.bot and build the tooling that checks their work: independent review pipelines, verification in Windows, Linux and macOS VMs, strict typing. I also took the product's Linux desktop client from nothing to release.
 One year as a distribution-level maintainer (util-linux, Haskell toolchain incl. GHC bootstrap, internal APT/RPM forks), preceded by four years of presales and tier-2 support at the same Linux vendor. Toolchain and packaging work, open source by preference.
 
 \section{Experience}
+\cventry{2026--Present}{Software Engineer, Agentic Development}{JobGenie.bot}{Tbilisi (remote)}{}{I run a team of Claude Code agents that write the code; I decide what gets built and what counts as done.
+\begin{itemize}
+    \item Built the review pipeline for agent-written code: several independent reviews per change, plus a check that the evidence proves the claim
+    \item Built VM tooling so agents verify fixes on Windows, Linux and macOS machines that look like a real user's
+    \item Moved the codebase to strict typing, so the type checker and the database catch what used to depend on memory
+    \item Took the Linux desktop client from nothing to release: one-command install, signed updates, end-to-end tests
+\end{itemize}}
 \cventry{2025--2026}{Infrastructure Engineer}{Basealt Free Software LLC}{Moscow}{}{Served as a maintainer of systems projects in a Linux distribution.\vspace{\baselineskip}\newline
 Projects I worked on (as a developer):
 \begin{itemize}
@@ -107,15 +115,17 @@ Technologies I worked with:
 \cvdoubleitem{\textbf{Russian}}{Native}{\textbf{English}}{C1}
 
 \section{Technical Skills}
+\cvitem{AI agents}{Claude Code, Claude, LangGraph; multi-agent systems}
+\cvitem{Application}{Python, Django; strict typing}
 \cvitem{Systems}{C, Haskell, Rust ~--- toolchain and distribution level}
-\cvitem{Scripting}{Python, Shell/Bash~--- automation, build tooling}
+\cvitem{Scripting}{Shell/Bash~--- automation, build tooling}
 \cvitem{Toolchain}{GCC, GHC (incl.\ bootstrap), make, CMake, meson, cabal;
                    gdb, strace}
 \cvitem{Packaging}{RPM (spec, macros), APT, repository maintenance,
                    upstream patch submission}
 \cvitem{Infrastructure}{Proxmox VE, VMware; Samba, FreeIPA,
                         Active Directory; Linux networking}
-\cvitem{Practices}{Git, CI pipelines, code review, upstream collaboration}
+\cvitem{Practices}{Git, CI/CD, test automation, code review, upstream collaboration}
 
 %\clearpage\end{CJK*}                              % if you are typesetting your resume in Chinese using CJK; the \clearpage is required for fancyhdr to work correctly with CJK, though it kills the page numbering by making \lastpage undefined
 
