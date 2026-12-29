@@ -93,10 +93,10 @@ One year as a distribution-level maintainer (util-linux, Haskell toolchain incl.
 \cventry{2025--2026}{Infrastructure Engineer}{Basealt Free Software LLC}{Moscow}{}{Served as a maintainer of systems projects in a Linux distribution.\vspace{\baselineskip}\newline
 Projects I worked on (as a developer):
 \begin{itemize}
-    \item Haskell ecosystem (bootstrapping the Glasgow Haskell Compiler, maintaining all projects that use Haskell in the repository)
-    \item util-linux (maintenance within the repository, interaction with upstream)
-    \item APT (an internal fork of APT for ALT Linux)
-    \item RPM (an internal fork of RPM for ALT Linux)
+    \item Haskell ecosystem: bootstrapped GHC (8.6 through 9.6) across x86\_64, aarch64 and i586, and maintained the Haskell build tooling (\texttt{rpm-build-haskell}, filetriggers) and all Haskell packages in Sisyphus
+    \item RPM (ALT Linux fork, C): maintained \texttt{rpm-build} (macro engine, CLI, tests)
+    \item APT (ALT Linux fork, C++): maintained \texttt{apt-get}/\texttt{apt-shell} and repository tooling
+    \item util-linux: package maintenance across x86\_64, aarch64 and i586, and upstream interaction
 \end{itemize}}
 \cventry{2021--2025}{Presales Engineer for Linux-based products}{Basealt Free Software LLC}{Moscow}{}{Provided technical presales support for Linux-based products, working on the vendor side \vspace{\baselineskip}\newline
 Key responsibilities:
@@ -105,13 +105,16 @@ Key responsibilities:
     \item Collaborated with system integrators on large-scale projects
     \item Provided advanced (tier-2) technical support to integrators
     \item Worked closely with the internal development team, translating customer requirements and interests into technical specifications understood within the company
+    \item Prepared customized OS image templates for cloud providers (\texttt{cloud-init}, VMware) and wrote automation for mass deployment and monitoring (Ansible, shell scripts)
+    \item Debugged hardware, kernel drivers and clusters across x86\_64, aarch64, MIPS (Baikal-T) and e2k (Elbrus); ran technical webinars and workshops for partners
 \end{itemize}\vspace{\baselineskip}
 Technologies I worked with:
 \begin{itemize}
     \item RPM-based Linux distributions (ALT Linux)
     \item Virtualization (Proxmox VE, VMware, OpenNebula)
     \item Domain infrastructure (Samba, FreeIPA, Microsoft Active Directory)
-    \item Network setup and administration
+    \item Automation, cloud images and monitoring (Ansible, cloud-init, Icinga~2, Zabbix)
+    \item Network setup and administration (VLANs, Linux networking)
 \end{itemize}}
 
 \section{Languages}
@@ -120,13 +123,13 @@ Technologies I worked with:
 \section{Technical Skills}
 \cvitem{AI agents}{Claude Code, Claude, LangGraph, MCP; multi-agent systems}
 \cvitem{Application}{Python, Django; strict typing}
-\cvitem{Systems}{C, Haskell, Rust ~--- toolchain and distribution level}
+\cvitem{Systems}{C, C++, Haskell, Rust ~--- toolchain and distribution level}
 \cvitem{Scripting}{Shell/Bash~--- automation, build tooling}
 \cvitem{Toolchain}{GCC, GHC (incl.\ bootstrap), make, CMake, meson, cabal;
                    gdb, strace}
 \cvitem{Packaging}{RPM (spec, macros), APT, repository maintenance,
                    upstream patch submission}
-\cvitem{Infrastructure}{Proxmox VE, VMware; Samba, FreeIPA,
+\cvitem{Infrastructure}{Proxmox VE, VMware, cloud-init; Ansible; Samba, FreeIPA,
                         Active Directory; Linux networking}
 \cvitem{Practices}{Git, CI/CD, test automation, code review, upstream collaboration}
 
