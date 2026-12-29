@@ -76,16 +76,19 @@
 \cventry{2023--2025}{Applied Mathematics}{HSE University}{Moscow}{\textit{Bachelor}}{2 years completed, discontinued}  % arguments 3 to 6 can be left empty
 
 \section{Summary}
-Since September 2026 at the startup JobGenie.bot, running a team of Claude Code agents that write the code.
+Since September 2026 at the startup OfferMe.bot, running a team of Claude Code agents that write the code.
 One year as a distribution-level maintainer (util-linux, Haskell toolchain incl. GHC bootstrap, internal APT/RPM forks), preceded by four years of presales and tier-2 support at the same Linux vendor. Toolchain and packaging work, open source by preference.
 
 \section{Experience}
-\cventry{2026--Present}{Software Engineer, Agentic Development}{JobGenie.bot}{Tbilisi (remote)}{}{I run a team of Claude Code agents that write the code; I decide what gets built and what counts as done.
+\cventry{2026--Present}{Software Engineer, Agentic Development}{OfferMe.bot}{Tbilisi (remote)}{}{I run a team of Claude Code agents that write the code; I decide what gets built and what counts as done.
 \begin{itemize}
     \item Built the review pipeline for agent-written code: several independent reviews per change, plus a check that the evidence proves the claim
     \item Built VM tooling so agents verify fixes on Windows, Linux and macOS machines that look like a real user's
     \item Moved the codebase to strict typing, so the type checker and the database catch what used to depend on memory
     \item Took the Linux desktop client from nothing to release: one-command install, signed updates, end-to-end tests
+    \item Moved Linux and Windows CI onto self-hosted runners (macOS onto GetMac) with a slot-based test gate and a promotion pipeline that skips already-verified suites
+    \item Shipped an MCP server so users' own AI agents can manage job searches, read vacancies and report applications directly
+    \item Built a golden-page LLM benchmark suite (69+ real forms) and cut LLM and server load via prompt caching, response reuse, query batching and ASGI backpressure
 \end{itemize}}
 \cventry{2025--2026}{Infrastructure Engineer}{Basealt Free Software LLC}{Moscow}{}{Served as a maintainer of systems projects in a Linux distribution.\vspace{\baselineskip}\newline
 Projects I worked on (as a developer):
@@ -115,7 +118,7 @@ Technologies I worked with:
 \cvdoubleitem{\textbf{Russian}}{Native}{\textbf{English}}{C1}
 
 \section{Technical Skills}
-\cvitem{AI agents}{Claude Code, Claude, LangGraph; multi-agent systems}
+\cvitem{AI agents}{Claude Code, Claude, LangGraph, MCP; multi-agent systems}
 \cvitem{Application}{Python, Django; strict typing}
 \cvitem{Systems}{C, Haskell, Rust ~--- toolchain and distribution level}
 \cvitem{Scripting}{Shell/Bash~--- automation, build tooling}
