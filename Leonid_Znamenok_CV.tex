@@ -74,18 +74,18 @@
 
 %-------------------- SUMMARY --------------------
 \section{Summary}
-Linux systems and infrastructure engineer with 5+ years across enterprise Linux infrastructure, distribution-level toolchain and package maintenance (GHC bootstrap, Cabal vendoring, Rust/C/C++ build tooling, internal RPM/APT forks, util-linux), QEMU/KVM test infrastructure, and CI/CD. Open-source focused.
+Linux systems and infrastructure engineer with 5+ years across distribution-level packaging and toolchains (C/C++, Rust, Haskell, Python), VM E2E testing pipelines (code-driven and agentic), CI/CD, and enterprise Linux deployments. Open-source focused.
 
 %-------------------- TECHNICAL SKILLS --------------------
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0pt, label={}, itemsep=1.3pt, topsep=0pt]
-  \item \textbf{Systems \& Languages:} C, C++, Rust, Haskell, Python, Shell/Bash
-  \item \textbf{Linux \& Packaging:} RPM (spec, macros, filetriggers), APT, AppImage, util-linux, repository maintenance, upstream patching
-  \item \textbf{Toolchains \& Debugging:} GCC, GHC (cross-arch bootstrap), Cabal, make, CMake, Meson, gdb, strace
-  \item \textbf{Virtualization \& Infra:} QEMU/KVM (QMP, live snapshots), Proxmox VE, VMware, OpenNebula, Docker/Podman, cloud-init
+  \item \textbf{Systems \& Languages:} C, C++, Rust, Haskell, Go, Python, Perl, Shell/Bash
+  \item \textbf{Linux \& Packaging:} RPM (spec, macros), APT, AppImage, util-linux, repository maintenance, upstream patching
+  \item \textbf{Toolchains \& Debugging:} GCC, GHC (cross-arch bootstrap), Cargo, Cabal, make, CMake, Automake, Meson, gdb, strace
+  \item \textbf{Virtualization \& Infra:} QEMU/KVM, Proxmox VE, VMware, OpenNebula, Docker/Podman, cloud-init
   \item \textbf{CI/CD, Automation \& Data:} GitHub Actions, Ansible, pytest, Playwright, Pyright, PostgreSQL, Git
-  \item \textbf{Networking \& Ops:} TCP/IP, DNS, VLANs, iptables/nftables, systemd, Samba, FreeIPA, Active Directory, Icinga 2, Zabbix
-  \item \textbf{AI Tooling:} Claude Code, Google Antigravity (agy), Codex, Model Context Protocol (MCP)
+  \item \textbf{Networking \& Ops:} TCP/IP, DNS, VLANs, iptables/nftables, systemd, Samba, FreeIPA, Active Directory
+  \item \textbf{AI Tooling:} LangGraph, Model Context Protocol (MCP), Claude Code, Google Antigravity (agy), Codex
 \end{itemize}
 
 %-------------------- EXPERIENCE --------------------
@@ -93,23 +93,24 @@ Linux systems and infrastructure engineer with 5+ years across enterprise Linux 
 
 \role{OfferMe.bot}{Founding Infrastructure Engineer}{Sep 2026 -- Present}{Tbilisi (Remote)}
 \begin{itemize}
-  \item Built an automated agent-driven E2E testing system on a custom rootless QEMU/KVM + QMP VM harness (live disk/memory snapshots, UEFI/OVMF, Podman/Docker across Ubuntu, Fedora, Debian, Windows 11, and macOS), catching cross-OS packaging, GUI, and browser regressions missed by unit and CI checks.
-  \item Owned cross-distro Linux desktop client packaging and release engineering (AppImage) from scratch: pinned glibc-floor container builds, one-command install, signed updates, and end-to-end Playwright/pytest release gates.
-  \item Prevented codebase drift in an AI-assisted Python/Django/PostgreSQL repository by enforcing strict static typing (Pyright, Pydantic, Ruff), architecture tests (\texttt{import-linter}), and database schema constraints; optimized CI iteration times, trimmed binary sizes, and cleaned up dependencies.
+  \item Built an agent-driven, non-deterministic E2E testing system on a custom rootless QEMU/KVM VM harness across Ubuntu, Fedora, Debian, Windows 11, and macOS---having AI agents exercise the desktop app like real users to catch packaging, GUI, and browser failures missed by scripted unit and CI tests.
+  \item Built the Linux desktop client release pipeline from scratch: packaged a portable AppImage running across major Linux distributions, added one-command installation with signed auto-updates, and gated releases on Playwright/pytest E2E tests.
+  \item Prevented codebase drift in an AI-assisted Python/Django/LangGraph/PostgreSQL repository by enforcing strict static typing (Pyright, Pydantic, Ruff), architecture tests (\texttt{import-linter}), and database schema constraints; optimized CI iteration times, trimmed binary sizes, and cleaned up dependencies.
 \end{itemize}
 
 \role{Basealt Free Software LLC}{Infrastructure Engineer}{Mar 2025 -- Aug 2026}{Moscow}
 \begin{itemize}
-  \item Bootstrapped the GHC toolchain (8.6--9.6) across \texttt{x86\_64}, \texttt{aarch64}, and \texttt{i586}; designed a Cabal dependency vendoring system (\texttt{rpm-build-haskell}, RPM filetriggers) in ALT Linux (Sisyphus), replacing manual maintenance of 200+ Haskell packages with direct focus on GHC, ShellCheck, and pandoc.
-  \item Developed internal Rust systems tooling for local QEMU/KVM virtualization and E2E testing of the Sisyphus build pipeline; packaged and maintained open-source Rust projects as RPMs.
-  \item Maintained and extended ALT Linux forks of RPM (\texttt{rpm-build} macro engine, CLI, and test suite in C, GCC/make) and APT (\texttt{apt-get}/\texttt{apt-shell} and repository tooling in C++, CMake/Meson).
+  \item Bootstrapped GHC (8.6--9.14) across \texttt{x86\_64}, \texttt{aarch64}, and \texttt{i586}; introduced Cabal dependency vendoring in ALT Linux (Sisyphus) to eliminate manual maintenance of 200+ library packages for its own sake, focusing effort on Haskell tools users actually need (GHC, ShellCheck, pandoc).
+  \item Developed internal systems tooling (in Rust) for local QEMU/KVM virtualization and E2E testing of the Sisyphus build pipeline.
+  \item Read unfamiliar open-source codebases across C/C++, Python, Rust, Go, Haskell, and Perl to apply minimal, non-breaking patches, fix builds across diverse toolchains, package releases as RPMs, and collaborate with upstream.
+  \item Maintained ALT Linux forks of RPM (\texttt{rpm-build} macro engine, CLI, tests in C, GCC/make) and APT (\texttt{apt-get}/\texttt{apt-shell} in C++, CMake/Meson); reverse-engineered undocumented internals of RPM, APT, and GHC builds into detailed team documentation.
   \item Maintained \texttt{util-linux} and core system packages across \texttt{x86\_64}, \texttt{aarch64}, and \texttt{i586} for rolling (Sisyphus), stable (\texttt{p10}/\texttt{p11}), and enterprise/LTS branches, debugging low-level issues (\texttt{gdb}, \texttt{strace}) and submitting upstream patches.
 \end{itemize}
 
 \role{Basealt Free Software LLC}{Presales Engineer (Linux Infrastructure)}{Oct 2021 -- Mar 2025}{Moscow}
 \begin{itemize}
   \item Built custom enterprise Linux distribution images for rollouts up to 130,000+ workstations, engineered VMware deployment scripting support for ALT Linux, and produced \texttt{cloud-init} images deployed across 10+ cloud platforms.
-  \item Automated mass deployment and monitoring (Ansible, Bash, Icinga 2, Zabbix) and debugged hardware, Linux kernel drivers, virtualization (VMware, Proxmox VE, OpenNebula), and domain infrastructure (TCP/IP, DNS, VLANs, Samba, FreeIPA, Active Directory) across \texttt{x86\_64}, \texttt{aarch64}, and MIPS.
+  \item Automated mass deployment (Ansible, Bash) and debugged hardware, Linux kernel drivers, virtualization (VMware, Proxmox VE, OpenNebula), and domain infrastructure (TCP/IP, DNS, VLANs, Samba, FreeIPA, Active Directory) across \texttt{x86\_64}, \texttt{aarch64}, and MIPS.
   \item Delivered tier-2 technical escalations and architectural presales for system integrators; translated customer requirements into engineering specifications and ran partner workshops.
 \end{itemize}
 
