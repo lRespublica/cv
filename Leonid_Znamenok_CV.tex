@@ -13,7 +13,7 @@
   pdftitle={Leonid Znamenok - Infrastructure / Systems Engineer},
   pdfauthor={Leonid Znamenok},
   pdfsubject={Resume - Infrastructure and Systems Engineer},
-  pdfkeywords={Linux, Systems Engineer, Infrastructure Engineer, C, C++, Rust, Haskell, Python, RPM, APT, Cabal, GHC, QEMU, KVM, GitHub Actions, CI/CD, Ansible, Docker, Podman, PostgreSQL, systemd, Grafana, Loki}
+  pdfkeywords={Linux, Systems Engineer, Infrastructure Engineer, C, C++, Rust, Haskell, Python, RPM, APT, Cabal, GHC, QEMU, KVM, Proxmox, Ceph, Docker, Podman, systemd, GitHub Actions, CI/CD, Ansible, PostgreSQL, LangGraph}
 ]{hyperref}
 
 \setmainfont{Carlito}
@@ -79,13 +79,13 @@ Linux systems and infrastructure engineer with 5+ years across distribution-leve
 %-------------------- TECHNICAL SKILLS --------------------
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0pt, label={}, itemsep=1.3pt, topsep=0pt]
-  \item \textbf{Systems \& Languages:} C, C++, Rust, Haskell, Go, Python, Perl, Shell/Bash
+  \item \textbf{Systems \& Languages:} C, C++, Rust, Haskell, Python, Shell/Bash
   \item \textbf{Linux \& Packaging:} RPM (spec, macros), APT, AppImage, util-linux, repository maintenance, upstream patching
-  \item \textbf{Toolchains \& Debugging:} GCC, GHC (cross-arch bootstrap), Cargo, Cabal, make, CMake, Automake, Meson, gdb, strace
-  \item \textbf{Virtualization \& Infra:} QEMU/KVM, Proxmox VE, VMware, OpenNebula, Docker/Podman, cloud-init
+  \item \textbf{Toolchains \& Debugging:} GCC, GHC (cross-arch bootstrap), Cabal, make, CMake, Automake, Meson, gdb, strace
+  \item \textbf{Virtualization \& Infra:} QEMU/KVM, Proxmox VE, Ceph, VMware, OpenNebula, Docker/Podman, cloud-init
   \item \textbf{CI/CD, Automation \& Data:} GitHub Actions, Ansible, pytest, Playwright, Pyright, PostgreSQL, Git
   \item \textbf{Networking \& Ops:} TCP/IP, DNS, VLANs, iptables/nftables, systemd, Samba, FreeIPA, Active Directory
-  \item \textbf{AI Tooling:} LangGraph, Model Context Protocol (MCP), Claude Code, Google Antigravity (agy), Codex
+  \item \textbf{AI Tooling:} LangGraph, Claude Code, Google Antigravity (agy), Codex
 \end{itemize}
 
 %-------------------- EXPERIENCE --------------------
@@ -93,9 +93,9 @@ Linux systems and infrastructure engineer with 5+ years across distribution-leve
 
 \role{OfferMe.bot}{Founding Infrastructure Engineer}{Sep 2026 -- Present}{Tbilisi (Remote)}
 \begin{itemize}
-  \item Built an agent-driven, non-deterministic E2E testing system on a custom rootless QEMU/KVM VM harness across Ubuntu, Fedora, Debian, Windows 11, and macOS---having AI agents exercise the desktop app like real users to catch packaging, GUI, and browser failures missed by scripted unit and CI tests.
-  \item Built the Linux desktop client release pipeline from scratch: packaged a portable AppImage running across major Linux distributions, added one-command installation with signed auto-updates, and gated releases on Playwright/pytest E2E tests.
-  \item Prevented codebase drift in an AI-assisted Python/Django/LangGraph/PostgreSQL repository by enforcing strict static typing (Pyright, Pydantic, Ruff), architecture tests (\texttt{import-linter}), and database schema constraints; optimized CI iteration times, trimmed binary sizes, and cleaned up dependencies.
+  \item Built an agent-driven, non-deterministic E2E testing system unifying local rootless QEMU/KVM VMs (Ubuntu, Fedora, Debian, Windows 11) and cloud-hosted macOS instances (GetMac)---having AI agents exercise the desktop app like real users to catch packaging, GUI, and browser failures missed by scripted unit and CI tests.
+  \item Built the Linux desktop client release pipeline from scratch: packaged a portable AppImage in Docker/Podman running across major Linux distributions, added one-command installation with signed auto-updates, and gated releases on Playwright/pytest E2E tests.
+  \item Prevented codebase drift in an AI-assisted Python/Django/LangGraph/PostgreSQL repository by enforcing strict static typing (Pyright, Pydantic, Ruff), architecture tests (\texttt{import-linter}), and database schema constraints; sped up GitHub Actions CI iterations, trimmed AppImage sizes, and cleaned up dependencies.
 \end{itemize}
 
 \role{Basealt Free Software LLC}{Infrastructure Engineer}{Mar 2025 -- Aug 2026}{Moscow}
@@ -104,14 +104,15 @@ Linux systems and infrastructure engineer with 5+ years across distribution-leve
   \item Developed internal systems tooling (in Rust) for local QEMU/KVM virtualization and E2E testing of the Sisyphus build pipeline.
   \item Read unfamiliar open-source codebases across C/C++, Python, Rust, Go, Haskell, and Perl to apply minimal, non-breaking patches, fix builds across diverse toolchains, package releases as RPMs, and collaborate with upstream.
   \item Maintained ALT Linux forks of RPM (\texttt{rpm-build} macro engine, CLI, tests in C, GCC/make) and APT (\texttt{apt-get}/\texttt{apt-shell} in C++, CMake/Meson); reverse-engineered undocumented internals of RPM, APT, and GHC builds into detailed team documentation.
-  \item Maintained \texttt{util-linux} and core system packages across \texttt{x86\_64}, \texttt{aarch64}, and \texttt{i586} for rolling (Sisyphus), stable (\texttt{p10}/\texttt{p11}), and enterprise/LTS branches, debugging low-level issues (\texttt{gdb}, \texttt{strace}) and submitting upstream patches.
+  \item Maintained \texttt{util-linux} (Automake) and core system packages across \texttt{x86\_64}, \texttt{aarch64}, and \texttt{i586} for rolling (Sisyphus), stable (\texttt{p10}/\texttt{p11}), and enterprise/LTS branches, debugging low-level issues (\texttt{gdb}, \texttt{strace}) and submitting upstream patches.
 \end{itemize}
 
 \role{Basealt Free Software LLC}{Presales Engineer (Linux Infrastructure)}{Oct 2021 -- Mar 2025}{Moscow}
 \begin{itemize}
   \item Built custom enterprise Linux distribution images for rollouts up to 130,000+ workstations, engineered VMware deployment scripting support for ALT Linux, and produced \texttt{cloud-init} images deployed across 10+ cloud platforms.
-  \item Automated mass deployment (Ansible, Bash) and debugged hardware, Linux kernel drivers, virtualization (VMware, Proxmox VE, OpenNebula), and domain infrastructure (TCP/IP, DNS, VLANs, Samba, FreeIPA, Active Directory) across \texttt{x86\_64}, \texttt{aarch64}, and MIPS.
+  \item Automated mass deployment with Ansible and Bash, and debugged hardware, Linux kernel drivers, virtualization (VMware, OpenNebula, Docker/Podman), and networking/domain stacks (TCP/IP, DNS, VLANs, iptables/nftables, systemd, Samba, FreeIPA, Active Directory) across \texttt{x86\_64}, \texttt{aarch64}, and MIPS.
   \item Delivered tier-2 technical escalations and architectural presales for system integrators; translated customer requirements into engineering specifications and ran partner workshops.
+  \item Administered a 3-node datacenter Proxmox VE HA cluster with Ceph storage.
 \end{itemize}
 
 %-------------------- EDUCATION & LANGUAGES --------------------
