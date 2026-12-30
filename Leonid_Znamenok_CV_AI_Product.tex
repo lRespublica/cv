@@ -1,0 +1,122 @@
+% ATS-optimized single-page AI / Product Engineer CV
+% Build with: latexmk Leonid_Znamenok_CV_AI_Product.tex (uses lualatex via .latexmkrc)
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[top=1.2cm,bottom=1.2cm,left=1.35cm,right=1.35cm]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks,
+  pdftitle={Leonid Znamenok - AI / Product Engineer},
+  pdfauthor={Leonid Znamenok},
+  pdfsubject={Resume - AI and Product Engineer},
+  pdfkeywords={AI Engineer, Product Engineer, Python, Django, LangGraph, MCP, Model Context Protocol, LLM, pgvector, PostgreSQL, Pyright, Pydantic, Playwright, Claude Code, Codex, Linux, Rust, C, C++, QEMU, KVM, GitHub Actions}
+]{hyperref}
+
+\setmainfont{Carlito}
+\setmonofont[Scale=0.92]{Liberation Mono}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{muted}{HTML}{4A5568}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\raggedright
+
+% Disable word hyphenation completely so ATS parsers never split/corrupt tokens
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% Section formatting: clean single-column rule, zero tables/columns
+\titleformat{\section}
+  {\normalsize\bfseries\color{accent}}
+  {}{0pt}{\MakeUppercase}[\vspace{1.5pt}{\color{accent}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{8pt}{3.5pt}
+
+% Tight ATS-friendly bullet lists with standard Unicode bullet
+\setlist[itemize]{
+  leftmargin=1.15em,
+  itemsep=1.8pt,
+  topsep=1.5pt,
+  parsep=0pt,
+  partopsep=0pt,
+  label=\textbullet
+}
+
+% Role header helper (single-line flow, no nested tables)
+\newcommand{\role}[4]{%
+  \vspace{4.5pt}%
+  \noindent\textbf{#1} --- \textit{#2} \hfill \textbf{#3}\par
+  \noindent{\small\color{muted}#4}\par
+}
+
+\begin{document}
+
+%-------------------- HEADER --------------------
+\begin{center}
+  {\LARGE\bfseries Leonid Znamenok}\\[2pt]
+  {\large\color{accent} AI / Product Engineer}\\[3pt]
+  {\small
+    \href{mailto:znamenokls@gmail.com}{znamenokls@gmail.com}
+    \textbar{}
+    \href{https://github.com/lRespublica}{github.com/lRespublica}
+    \textbar{}
+    \href{https://www.linkedin.com/in/leonid-znamenok/}{linkedin.com/in/leonid-znamenok}
+    \textbar{}
+    Tbilisi, Georgia (UTC+4), Remote
+  }
+\end{center}
+\vspace{-4pt}
+
+%-------------------- SUMMARY --------------------
+\section{Summary}
+AI and product engineer shipping end-to-end LLM products, agentic engineering workflows, and cross-platform software (Python, Django, LangGraph, MCP, PostgreSQL/pgvector). Background in Linux systems engineering, developer tooling, and customer-facing technical presales---combining product ownership with deep systems reliability.
+
+%-------------------- TECHNICAL SKILLS --------------------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0pt, label={}, itemsep=1.3pt, topsep=0pt]
+  \item \textbf{AI \& Agentic Systems:} LangGraph, Model Context Protocol (MCP), LLM evaluation, prompt caching, pgvector, Claude Code, Google Antigravity (agy), Codex
+  \item \textbf{Backend, Data \& QA:} Python, Django, ASGI, Pydantic, Pyright (strict typing), PostgreSQL, REST APIs, pytest, Playwright
+  \item \textbf{Systems \& Languages:} C, C++, Rust, Haskell, Shell/Bash; Linux packaging (RPM, APT, AppImage, util-linux)
+  \item \textbf{Infrastructure \& CI/CD:} GitHub Actions (self-hosted runners), QEMU/KVM (QMP, live snapshots), Docker/Podman, Ansible, Grafana/Loki, Git
+  \item \textbf{Enterprise \& Networking:} VMware, Proxmox VE, cloud-init, TCP/IP, DNS, Samba, FreeIPA, Active Directory
+\end{itemize}
+
+%-------------------- EXPERIENCE --------------------
+\section{Experience}
+
+\role{OfferMe.bot}{Founding AI \& Product Engineer}{Sep 2026 -- Present}{Tbilisi (Remote)}
+\begin{itemize}
+  \item Shipped a Model Context Protocol (MCP) server enabling users' own AI agents to manage job searches, inspect vacancies, and report applications directly; designed multi-review and evidence-verification CI gates for AI-assisted product delivery (Claude Code, Google Antigravity, Codex).
+  \item Built and tuned LangGraph-based browser and form-automation workflows alongside a 70+ real-world web-form evaluation benchmark suite; reduced LLM latency and token overhead via prompt caching, DOM/HTML trimming, response reuse, and persistent PostgreSQL/pgvector embedding caching.
+  \item Eliminated 40s+ ASGI worker stalls across the Python/Django/PostgreSQL backend, fixed Grafana/Loki alerting, and enforced strict static-typing and database schema guardrails (Pyright, Pydantic, import-linter).
+  \item Delivered the cross-distro Linux desktop client (AppImage) from scratch: one-command install, pinned glibc-floor container builds, signed updates, and end-to-end Playwright/pytest coverage.
+  \item Built an automated agent-driven E2E testing system on a custom rootless QEMU/KVM + QMP VM harness (live disk/memory snapshots across Ubuntu, Fedora, Debian, Windows 11, and macOS) and migrated GitHub Actions CI onto self-hosted Hetzner and macOS runners with slot-based scheduling.
+\end{itemize}
+
+\role{Basealt Free Software LLC}{Infrastructure Engineer}{Mar 2025 -- Aug 2026}{Moscow}
+\begin{itemize}
+  \item Designed a Cabal dependency vendoring system (\texttt{rpm-build-haskell}, RPM filetriggers) in ALT Linux (Sisyphus), replacing manual maintenance of 200+ Haskell packages with direct focus on user-facing tools (GHC 8.6--9.6 cross-arch bootstrap, ShellCheck, pandoc).
+  \item Developed internal Rust tooling for local QEMU/KVM virtualization and E2E testing of the Sisyphus build pipeline; packaged and maintained open-source Rust projects as RPMs.
+  \item Maintained ALT Linux forks of RPM (C) and APT (C++) alongside \texttt{util-linux} across \texttt{x86\_64}, \texttt{aarch64}, and \texttt{i586} (rolling, stable \texttt{p10}/\texttt{p11}, and enterprise/LTS branches), submitting upstream patches.
+\end{itemize}
+
+\role{Basealt Free Software LLC}{Presales Engineer (Linux Infrastructure)}{Oct 2021 -- Mar 2025}{Moscow}
+\begin{itemize}
+  \item Bridged enterprise customers and internal engineering: translated complex deployment requirements into technical specifications, ran partner workshops, and delivered tier-2 escalations for system integrators.
+  \item Built custom enterprise Linux distribution images for rollouts up to 130,000+ workstations, engineered VMware deployment integration, and produced \texttt{cloud-init} images across 10+ cloud platforms (automated with Ansible/Bash; debugged kernel, Proxmox VE, TCP/IP, DNS, and Samba/FreeIPA/Active Directory deployments).
+\end{itemize}
+
+%-------------------- EDUCATION & LANGUAGES --------------------
+\section{Education}
+\noindent\textbf{HSE University}, Moscow --- \textit{Coursework in Applied Mathematics} (2023 -- 2025)\par
+
+\section{Languages}
+\noindent\textbf{Russian:} Native \textbar{} \textbf{English:} C1 (Fluent)\par
+
+\end{document}
