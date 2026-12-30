@@ -1,2 +1,2 @@
-$pdf_mode = 1;
+$pdf_mode = 4;
 $clean_ext = 'synctex.gz xdv run.xml bcf';

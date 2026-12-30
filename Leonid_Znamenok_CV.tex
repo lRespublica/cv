@@ -1,140 +1,125 @@
-%% start of file `template.tex'.
-%% Copyright 2006-2015 Xavier Danaux (xdanaux@gmail.com), 2020-2022 moderncv maintainers (github.com/moderncv).
-%
-% This work may be distributed and/or modified under the
-% conditions of the LaTeX Project Public License version 1.3c,
-% available at http://www.latex-project.org/lppl/.
+% ATS-optimized single-page Systems/Infrastructure Engineer CV
+% Build with: latexmk (uses lualatex via .latexmkrc for clean Unicode embedding)
 
+\documentclass[10pt,a4paper]{article}
 
-\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+\usepackage[top=1.2cm,bottom=1.2cm,left=1.35cm,right=1.35cm]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks,
+  pdftitle={Leonid Znamenok - Infrastructure / Systems Engineer},
+  pdfauthor={Leonid Znamenok},
+  pdfsubject={Resume - Infrastructure and Systems Engineer},
+  pdfkeywords={Linux, Systems Engineer, Infrastructure Engineer, C, C++, Rust, Haskell, Python, RPM, APT, Cabal, GHC, QEMU, KVM, GitHub Actions, CI/CD, Ansible, Docker, Podman, PostgreSQL, systemd, Grafana, Loki}
+]{hyperref}
 
-\moderncvcolor{blue}                               % color options 'black', 'blue' (default), 'burgundy', 'green', 'grey', 'orange', 'purple' and 'red'
-% moderncv themes
-\moderncvstyle{classic}                             % style options are 'casual' (default), 'classic', 'banking', 'oldstyle' and 'fancy'
-%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
-%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+\setmainfont{Carlito}
+\setmonofont[Scale=0.92]{Liberation Mono}
 
-% adjust the page margins
-\usepackage[scale=0.85]{geometry}
-\setlength{\footskip}{136.00005pt}                 % depending on the amount of information in the footer, you need to change this value. comment this line out and set it to the size given in the warning
-%\setlength{\hintscolumnwidth}{3cm}                % if you want to change the width of the column with the dates
-%\setlength{\makecvheadnamewidth}{10cm}            % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{muted}{HTML}{4A5568}
 
-% font loading
-% for luatex and xetex, do not use inputenc and fontenc
-% see https://tex.stackexchange.com/a/496643
-\ifxetexorluatex
-  \usepackage{fontspec}
-  \usepackage{unicode-math}
-  \defaultfontfeatures{Ligatures=TeX}
-  \setmainfont{Latin Modern Roman}
-  \setsansfont{Latin Modern Sans}
-  \setmonofont{Latin Modern Mono}
-  \setmathfont{Latin Modern Math} 
-\else
-  \usepackage[T1]{fontenc}
-  \usepackage{lmodern}
-\fi
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\raggedright
 
-% document language
-\usepackage[english]{babel}  % FIXME: using spanish breaks moderncv
+% Disable word hyphenation completely so ATS parsers never split/corrupt tokens
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 
-% personal data
-\name{}{Leonid Znamenok}
-%\title{Résumé title}                               % optional, remove / comment the line if not wanted
-%\born{29 June 2004}                                 % optional, remove / comment the line if not wanted
-\email{\mbox{znamenokls@gmail.com}}                               % optional, remove / comment the line if not wanted
+% Section formatting: clean single-column rule, zero tables/columns
+\titleformat{\section}
+  {\normalsize\bfseries\color{accent}}
+  {}{0pt}{\MakeUppercase}[\vspace{1.5pt}{\color{accent}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{8pt}{3.5pt}
 
-\title{Infrastructure / Systems Engineer}
+% Tight ATS-friendly bullet lists with standard Unicode bullet
+\setlist[itemize]{
+  leftmargin=1.15em,
+  itemsep=1.8pt,
+  topsep=1.5pt,
+  parsep=0pt,
+  partopsep=0pt,
+  label=\textbullet
+}
 
-\extrainfo{Remote-friendly \textbullet{} Located in Georgia (UTC+4)}
+% Role header helper (single-line flow, no nested tables)
+\newcommand{\role}[4]{%
+  \vspace{4.5pt}%
+  \noindent\textbf{#1} --- \textit{#2} \hfill \textbf{#3}\par
+  \noindent{\small\color{muted}#4}\par
+}
 
-% Social icons
-\social[github]{lRespublica}                              % optional, remove / comment the line if not wanted
-
-%\photo[96pt][0.4pt]{my_picture}                       % optional, remove / comment the line if not wanted; '64pt' is the height the picture must be resized to, 0.4pt is the thickness of the frame around it (put it to 0pt for no frame) and 'picture' is the name of the picture file
-
-% bibliography adjustments (only useful if you make citations in your resume, or print a list of publications using BibTeX)
-%   to show numerical labels in the bibliography (default is to show no labels)
-%\makeatletter\renewcommand*{\bibliographyitemlabel}{\@biblabel{\arabic{enumiv}}}\makeatother
-\renewcommand*{\bibliographyitemlabel}{[\arabic{enumiv}]}
-%   to redefine the bibliography heading string ("Publications")
-%\renewcommand{\refname}{Articles}
-
-% bibliography with mutiple entries
-%\usepackage{multibib}
-%\newcites{book,misc}{{Books},{Others}}
-%----------------------------------------------------------------------------------
-%            content
-%----------------------------------------------------------------------------------
 \begin{document}
-%\begin{CJK*}{UTF8}{gbsn}                          % to typeset your resume in Chinese using CJK
-%-----       resume       ---------------------------------------------------------
-\makecvtitle
 
-\section{Education}
-\cventry{2023--2025}{Applied Mathematics}{HSE University}{Moscow}{\textit{Bachelor}}{2 years completed, discontinued}  % arguments 3 to 6 can be left empty
+%-------------------- HEADER --------------------
+\begin{center}
+  {\LARGE\bfseries Leonid Znamenok}\\[2pt]
+  {\large\color{accent} Infrastructure / Systems Engineer}\\[3pt]
+  {\small
+    \href{mailto:znamenokls@gmail.com}{znamenokls@gmail.com}
+    \textbar{}
+    \href{https://github.com/lRespublica}{github.com/lRespublica}
+    \textbar{}
+    \href{https://www.linkedin.com/in/leonid-znamenok/}{linkedin.com/in/leonid-znamenok}
+    \textbar{}
+    Tbilisi, Georgia (UTC+4), Remote
+  }
+\end{center}
+\vspace{-4pt}
 
+%-------------------- SUMMARY --------------------
 \section{Summary}
-Since September 2026 at the startup OfferMe.bot, running a team of Claude Code agents that write the code.
-One year as a distribution-level maintainer (util-linux, Haskell toolchain incl. GHC bootstrap, internal APT/RPM forks), preceded by four years of presales and tier-2 support at the same Linux vendor. Toolchain and packaging work, open source by preference.
+Linux systems and infrastructure engineer with 5+ years across enterprise Linux infrastructure, distribution-level toolchain and package maintenance (GHC bootstrap, Cabal vendoring, Rust/C/C++ build tooling, internal RPM/APT forks, util-linux), QEMU/KVM test infrastructure, and self-hosted CI/CD. Open-source focused.
 
+%-------------------- TECHNICAL SKILLS --------------------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0pt, label={}, itemsep=1.3pt, topsep=0pt]
+  \item \textbf{Systems \& Languages:} C, C++, Rust, Haskell, Python, Shell/Bash
+  \item \textbf{Linux \& Packaging:} RPM (spec, macros, filetriggers), APT, AppImage, util-linux, repository maintenance, upstream patching
+  \item \textbf{Toolchains \& Debugging:} GCC, GHC (cross-arch bootstrap), Cabal, make, CMake, Meson, gdb, strace
+  \item \textbf{Virtualization \& Infra:} QEMU/KVM (QMP, live snapshots), Proxmox VE, VMware, OpenNebula, Docker/Podman, cloud-init
+  \item \textbf{CI/CD, Automation \& Data:} GitHub Actions (self-hosted runners), Ansible, Hetzner, pytest, Playwright, Pyright, PostgreSQL, Git
+  \item \textbf{Networking \& Ops:} TCP/IP, DNS, VLANs, iptables/nftables, systemd, Samba, FreeIPA, Active Directory, Icinga 2, Zabbix, Grafana/Loki
+  \item \textbf{AI Tooling:} Claude Code, Google Antigravity (agy), Codex, Model Context Protocol (MCP)
+\end{itemize}
+
+%-------------------- EXPERIENCE --------------------
 \section{Experience}
-\cventry{2026--Present}{Software Engineer, Agentic Development}{OfferMe.bot}{Tbilisi (remote)}{}{I run a team of Claude Code agents that write the code; I decide what gets built and what counts as done.
+
+\role{OfferMe.bot}{Founding Infrastructure Engineer}{Sep 2026 -- Present}{Tbilisi (Remote)}
 \begin{itemize}
-    \item Built the review pipeline for agent-written code: several independent reviews per change, plus a check that the evidence proves the claim
-    \item Built VM tooling so agents verify fixes on Windows, Linux and macOS machines that look like a real user's
-    \item Moved the codebase to strict typing, so the type checker and the database catch what used to depend on memory
-    \item Took the Linux desktop client from nothing to release: one-command install, signed updates, end-to-end tests
-    \item Moved Linux and Windows CI onto self-hosted runners (macOS onto GetMac) with a slot-based test gate and a promotion pipeline that skips already-verified suites
-    \item Shipped an MCP server so users' own AI agents can manage job searches, read vacancies and report applications directly
-    \item Built a golden-page LLM benchmark suite (69+ real forms) and cut LLM and server load via prompt caching, response reuse, query batching and ASGI backpressure
-\end{itemize}}
-\cventry{2025--2026}{Infrastructure Engineer}{Basealt Free Software LLC}{Moscow}{}{Served as a maintainer of systems projects in a Linux distribution.\vspace{\baselineskip}\newline
-Projects I worked on (as a developer):
+  \item Built an automated agent-driven E2E testing system on a custom rootless QEMU/KVM + QMP VM harness (live disk/memory snapshots, UEFI/OVMF, Podman/Docker across Ubuntu, Fedora, Debian, Windows 11, and macOS), catching cross-OS packaging, GUI, and browser regressions missed by unit and CI checks.
+  \item Migrated Linux and Windows GitHub Actions CI onto self-hosted Hetzner runners (systemd-supervised, plus dedicated macOS runners) with a slot-based resource/test gate and a promotion pipeline skipping already-verified suites.
+  \item Owned cross-distro Linux desktop client packaging and release engineering (AppImage) from scratch: pinned glibc-floor container builds, one-command install, signed updates, and end-to-end Playwright/pytest release gates.
+  \item Eliminated 40s+ ASGI worker stalls across the Python/Django/PostgreSQL stack (including pgvector caching), fixed Grafana/Loki alerting, and enforced strict static-analysis and automated review/verification gates for AI-assisted engineering.
+\end{itemize}
+
+\role{Basealt Free Software LLC}{Infrastructure Engineer}{Mar 2025 -- Aug 2026}{Moscow}
 \begin{itemize}
-    \item Haskell ecosystem: bootstrapped GHC (8.6 through 9.6) across x86\_64, aarch64 and i586, and maintained the Haskell build tooling (\texttt{rpm-build-haskell}, filetriggers) and all Haskell packages in Sisyphus
-    \item RPM (ALT Linux fork, C): maintained \texttt{rpm-build} (macro engine, CLI, tests)
-    \item APT (ALT Linux fork, C++): maintained \texttt{apt-get}/\texttt{apt-shell} and repository tooling
-    \item util-linux: package maintenance across x86\_64, aarch64 and i586, and upstream interaction
-\end{itemize}}
-\cventry{2021--2025}{Presales Engineer for Linux-based products}{Basealt Free Software LLC}{Moscow}{}{Provided technical presales support for Linux-based products, working on the vendor side \vspace{\baselineskip}\newline
-Key responsibilities:
+  \item Bootstrapped the GHC toolchain (8.6--9.6) across \texttt{x86\_64}, \texttt{aarch64}, and \texttt{i586}; designed a Cabal dependency vendoring system (\texttt{rpm-build-haskell}, RPM filetriggers) in ALT Linux (Sisyphus), replacing manual maintenance of 200+ Haskell packages with direct focus on GHC, ShellCheck, and pandoc.
+  \item Developed internal Rust systems tooling for local QEMU/KVM virtualization and E2E testing of the Sisyphus build pipeline; packaged and maintained open-source Rust projects as RPMs.
+  \item Maintained and extended ALT Linux forks of RPM (\texttt{rpm-build} macro engine, CLI, and test suite in C, GCC/make) and APT (\texttt{apt-get}/\texttt{apt-shell} and repository tooling in C++, CMake/Meson).
+  \item Maintained \texttt{util-linux} and core system packages across \texttt{x86\_64}, \texttt{aarch64}, and \texttt{i586} for rolling (Sisyphus), stable (\texttt{p10}/\texttt{p11}), and enterprise/LTS branches, debugging low-level issues (\texttt{gdb}, \texttt{strace}) and submitting upstream patches.
+\end{itemize}
+
+\role{Basealt Free Software LLC}{Presales Engineer (Linux Infrastructure)}{Oct 2021 -- Mar 2025}{Moscow}
 \begin{itemize}
-    \item Advised customers on the technical aspects of the products
-    \item Collaborated with system integrators on large-scale projects
-    \item Provided advanced (tier-2) technical support to integrators
-    \item Worked closely with the internal development team, translating customer requirements and interests into technical specifications understood within the company
-    \item Prepared customized OS image templates for cloud providers (\texttt{cloud-init}, VMware) and wrote automation for mass deployment and monitoring (Ansible, shell scripts)
-    \item Debugged hardware, kernel drivers and clusters across x86\_64, aarch64, MIPS (Baikal-T) and e2k (Elbrus); ran technical webinars and workshops for partners
-\end{itemize}\vspace{\baselineskip}
-Technologies I worked with:
-\begin{itemize}
-    \item RPM-based Linux distributions (ALT Linux)
-    \item Virtualization (Proxmox VE, VMware, OpenNebula)
-    \item Domain infrastructure (Samba, FreeIPA, Microsoft Active Directory)
-    \item Automation, cloud images and monitoring (Ansible, cloud-init, Icinga~2, Zabbix)
-    \item Network setup and administration (VLANs, Linux networking)
-\end{itemize}}
+  \item Built custom enterprise Linux distribution images for rollouts up to 130,000+ workstations, engineered VMware deployment scripting support for ALT Linux, and produced \texttt{cloud-init} images deployed across 10+ cloud platforms.
+  \item Automated mass deployment and monitoring (Ansible, Bash, Icinga 2, Zabbix) and debugged hardware, Linux kernel drivers, virtualization (VMware, Proxmox VE, OpenNebula), and domain infrastructure (TCP/IP, DNS, VLANs, Samba, FreeIPA, Active Directory) across \texttt{x86\_64}, \texttt{aarch64}, and MIPS.
+  \item Delivered tier-2 technical escalations and architectural presales for system integrators; translated customer requirements into engineering specifications and ran partner workshops.
+\end{itemize}
+
+%-------------------- EDUCATION & LANGUAGES --------------------
+\section{Education}
+\noindent\textbf{HSE University}, Moscow --- \textit{Coursework in Applied Mathematics} (2023 -- 2025)\par
 
 \section{Languages}
-\cvdoubleitem{\textbf{Russian}}{Native}{\textbf{English}}{C1}
-
-\section{Technical Skills}
-\cvitem{AI agents}{Claude Code, Claude, LangGraph, MCP; multi-agent systems}
-\cvitem{Application}{Python, Django; strict typing}
-\cvitem{Systems}{C, C++, Haskell, Rust ~--- toolchain and distribution level}
-\cvitem{Scripting}{Shell/Bash~--- automation, build tooling}
-\cvitem{Toolchain}{GCC, GHC (incl.\ bootstrap), make, CMake, meson, cabal;
-                   gdb, strace}
-\cvitem{Packaging}{RPM (spec, macros), APT, repository maintenance,
-                   upstream patch submission}
-\cvitem{Infrastructure}{Proxmox VE, VMware, cloud-init; Ansible; Samba, FreeIPA,
-                        Active Directory; Linux networking}
-\cvitem{Practices}{Git, CI/CD, test automation, code review, upstream collaboration}
-
-%\clearpage\end{CJK*}                              % if you are typesetting your resume in Chinese using CJK; the \clearpage is required for fancyhdr to work correctly with CJK, though it kills the page numbering by making \lastpage undefined
-
-\clearpage
+\noindent\textbf{Russian:} Native \textbar{} \textbf{English:} C1 (Fluent)\par
 
 \end{document}
