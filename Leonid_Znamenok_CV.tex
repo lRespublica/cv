@@ -84,7 +84,7 @@ Linux systems and infrastructure engineer with 5+ years across enterprise Linux 
   \item \textbf{Toolchains \& Debugging:} GCC, GHC (cross-arch bootstrap), Cabal, make, CMake, Meson, gdb, strace
   \item \textbf{Virtualization \& Infra:} QEMU/KVM (QMP, live snapshots), Proxmox VE, VMware, OpenNebula, Docker/Podman, cloud-init
   \item \textbf{CI/CD, Automation \& Data:} GitHub Actions, Ansible, pytest, Playwright, Pyright, PostgreSQL, Git
-  \item \textbf{Networking \& Ops:} TCP/IP, DNS, VLANs, iptables/nftables, systemd, Samba, FreeIPA, Active Directory, Icinga 2, Zabbix, Grafana/Loki
+  \item \textbf{Networking \& Ops:} TCP/IP, DNS, VLANs, iptables/nftables, systemd, Samba, FreeIPA, Active Directory, Icinga 2, Zabbix
   \item \textbf{AI Tooling:} Claude Code, Google Antigravity (agy), Codex, Model Context Protocol (MCP)
 \end{itemize}
 
@@ -95,7 +95,7 @@ Linux systems and infrastructure engineer with 5+ years across enterprise Linux 
 \begin{itemize}
   \item Built an automated agent-driven E2E testing system on a custom rootless QEMU/KVM + QMP VM harness (live disk/memory snapshots, UEFI/OVMF, Podman/Docker across Ubuntu, Fedora, Debian, Windows 11, and macOS), catching cross-OS packaging, GUI, and browser regressions missed by unit and CI checks.
   \item Owned cross-distro Linux desktop client packaging and release engineering (AppImage) from scratch: pinned glibc-floor container builds, one-command install, signed updates, and end-to-end Playwright/pytest release gates.
-  \item Enforced strict static-analysis and PostgreSQL schema guardrails across the Python/Django stack, maintained Grafana/Loki alerting, and built automated review and verification gates for AI-assisted engineering.
+  \item Prevented codebase drift in an AI-assisted Python/Django/PostgreSQL repository by enforcing strict static typing (Pyright, Pydantic, Ruff), architecture tests (\texttt{import-linter}), and database schema constraints; optimized CI iteration times, trimmed binary sizes, and cleaned up dependencies.
 \end{itemize}
 
 \role{Basealt Free Software LLC}{Infrastructure Engineer}{Mar 2025 -- Aug 2026}{Moscow}
