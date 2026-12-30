@@ -75,7 +75,7 @@
 
 %-------------------- SUMMARY --------------------
 \section{Summary}
-Linux systems and infrastructure engineer with 5+ years across enterprise Linux infrastructure, distribution-level toolchain and package maintenance (GHC bootstrap, Cabal vendoring, Rust/C/C++ build tooling, internal RPM/APT forks, util-linux), QEMU/KVM test infrastructure, and self-hosted CI/CD. Open-source focused.
+Linux systems and infrastructure engineer with 5+ years across enterprise Linux infrastructure, distribution-level toolchain and package maintenance (GHC bootstrap, Cabal vendoring, Rust/C/C++ build tooling, internal RPM/APT forks, util-linux), QEMU/KVM test infrastructure, and CI/CD. Open-source focused.
 
 %-------------------- TECHNICAL SKILLS --------------------
 \section{Technical Skills}
@@ -84,7 +84,7 @@ Linux systems and infrastructure engineer with 5+ years across enterprise Linux 
   \item \textbf{Linux \& Packaging:} RPM (spec, macros, filetriggers), APT, AppImage, util-linux, repository maintenance, upstream patching
   \item \textbf{Toolchains \& Debugging:} GCC, GHC (cross-arch bootstrap), Cabal, make, CMake, Meson, gdb, strace
   \item \textbf{Virtualization \& Infra:} QEMU/KVM (QMP, live snapshots), Proxmox VE, VMware, OpenNebula, Docker/Podman, cloud-init
-  \item \textbf{CI/CD, Automation \& Data:} GitHub Actions (self-hosted runners), Ansible, Hetzner, pytest, Playwright, Pyright, PostgreSQL, Git
+  \item \textbf{CI/CD, Automation \& Data:} GitHub Actions, Ansible, pytest, Playwright, Pyright, PostgreSQL, Git
   \item \textbf{Networking \& Ops:} TCP/IP, DNS, VLANs, iptables/nftables, systemd, Samba, FreeIPA, Active Directory, Icinga 2, Zabbix, Grafana/Loki
   \item \textbf{AI Tooling:} Claude Code, Google Antigravity (agy), Codex, Model Context Protocol (MCP)
 \end{itemize}
@@ -95,9 +95,8 @@ Linux systems and infrastructure engineer with 5+ years across enterprise Linux 
 \role{OfferMe.bot}{Founding Infrastructure Engineer}{Sep 2026 -- Present}{Tbilisi (Remote)}
 \begin{itemize}
   \item Built an automated agent-driven E2E testing system on a custom rootless QEMU/KVM + QMP VM harness (live disk/memory snapshots, UEFI/OVMF, Podman/Docker across Ubuntu, Fedora, Debian, Windows 11, and macOS), catching cross-OS packaging, GUI, and browser regressions missed by unit and CI checks.
-  \item Migrated Linux and Windows GitHub Actions CI onto self-hosted Hetzner runners (systemd-supervised, plus dedicated macOS runners) with a slot-based resource/test gate and a promotion pipeline skipping already-verified suites.
   \item Owned cross-distro Linux desktop client packaging and release engineering (AppImage) from scratch: pinned glibc-floor container builds, one-command install, signed updates, and end-to-end Playwright/pytest release gates.
-  \item Eliminated 40s+ ASGI worker stalls across the Python/Django/PostgreSQL stack (including pgvector caching), fixed Grafana/Loki alerting, and enforced strict static-analysis and automated review/verification gates for AI-assisted engineering.
+  \item Enforced strict static-analysis and PostgreSQL schema guardrails across the Python/Django stack, maintained Grafana/Loki alerting, and built automated review and verification gates for AI-assisted engineering.
 \end{itemize}
 
 \role{Basealt Free Software LLC}{Infrastructure Engineer}{Mar 2025 -- Aug 2026}{Moscow}
